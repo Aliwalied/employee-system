@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام إدارة الموظفين</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>📊 نظام إدارة الموظفين</header>
+  <nav>
+    <button>Payroll</button>
+    <button>Employee</button>
+    <button>Leave</button>
+    <button>Workflow</button>
+    <button>Reports</button>
+    <button>Others</button>
+  </nav>
+
+  <div class="container">
+    <div class="sidebar">
+      <h3>القائمة</h3>
+      <ul>
+        <li>🏠 الملف الشخصي</li>
+        <li>➕ إضافة موظف</li>
+        <li>📊 التقارير</li>
+        <li>⚙️ الإعدادات</li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <div class="stats">
+        <div class="stat-box">👨‍💼 الموظفين الفعّالين <span id="activeCount">0</span></div>
+        <div class="stat-box">❌ المفصولين <span id="firedCount">0</span></div>
+        <div class="stat-box">🚪 المستقيلين <span id="resignedCount">0</span></div>
+        <div class="stat-box">💰 مجموع الرواتب <span id="salaryTotal">0</span></div>
+      </div>
+
+      <div class="card">
+        <h2>➕ إضافة موظف جديد</h2>
+        <input type="text" id="name" class="form-control" placeholder="اسم الموظف">
+        <input type="date" id="dob" class="form-control" placeholder="تاريخ الميلاد">
+        <select id="marital" class="form-control">
+          <option value="">الحالة الاجتماعية</option>
+          <option>أعزب</option><option>متزوج</option><option>مطلق</option><option>أرمل</option>
+        </select>
+        <select id="status" class="form-control" onchange="toggleEndDate()">
+          <option value="">حالة الموظف</option>
+          <option>فعال</option><option>مفصول</option><option>مستقيل</option>
+        </select>
+        <input type="text" id="address" class="form-control" placeholder="العنوان">
+        <select id="branch" class="form-control">
+          <option value="">الفرع</option>
+          <option>SMT1</option><option>SMT2</option><option>SMT3</option>
+          <option>SMT4</option><option>SMT5</option><option>SMT6</option>
+          <option>SMT7</option><option>SMT8</option><option>SMT9</option>
+          <option>SMT10</option><option>SMT11</option><option>SMT12</option>
+          <option>إدارة عامة</option><option>قسم اللحوم</option>
+        </select>
+        <input type="text" id="job" class="form-control" placeholder="المهنة">
+        <input type="text" id="phone" class="form-control" placeholder="رقم الهاتف">
+        <input type="date" id="joinDate" class="form-control" placeholder="تاريخ التعيين">
+        <input type="date" id="endDate" class="form-control" placeholder="تاريخ الفصل/الاستقالة" style="display:none;">
+        <input type="number" id="salary" class="form-control" placeholder="الراتب">
+        <br><button class="btn add" onclick="addEmployee()">💾 حفظ الموظف</button>
+      </div>
+
+      <input type="text" id="search" class="search" placeholder="🔍 ابحث بالاسم أو الفرع" onkeyup="searchEmployee()">
+
+      <table id="employeeTable">
+        <thead>
+          <tr>
+            <th>رقم</th><th>الاسم</th><th>الميلاد</th><th>الحالة الاجتماعية</th>
+            <th>الحالة</th><th>العنوان</th><th>الفرع</th><th>المهنة</th>
+            <th>الهاتف</th><th>مدة العمل</th><th>تاريخ الفصل/الاستقالة</th>
+            <th>الراتب</th><th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
